@@ -32,11 +32,15 @@ class EditUrl:
 
     def __get_page_dir_alias(self):
         parts = self.page.url.split("/")
-        while True:
+        while parts:
             parts.pop()
-            alias = path.join(*parts)
+            if not parts:
+                alias = ""
+            else:
+                alias = path.join(*parts)
             if alias in self.plugin.aliases:
                 return alias
+        return None
 
     def __get_page_docs_dir(self):
         alias = self.__get_page_dir_alias()
