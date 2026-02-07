@@ -32,11 +32,12 @@ class EditUrl:
 
     def __get_page_dir_alias(self):
         parts = self.page.url.split("/")
-        while True:
+        while parts:
             parts.pop()
-            alias = path.join(*parts)
+            alias = path.join(*parts) if parts else ""
             if alias in self.plugin.aliases:
                 return alias
+        return None
 
     def __get_page_docs_dir(self):
         alias = self.__get_page_dir_alias()
@@ -101,6 +102,8 @@ class EditUrl:
 
     def build(self):
         if self.__is_root():
+            return self.page.edit_url
+        if self.__get_page_dir_alias() is None:
             return self.page.edit_url
         if self.__has_repo():
             config = self.__get_page_config_file_yaml()
